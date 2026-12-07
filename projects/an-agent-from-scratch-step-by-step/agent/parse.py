@@ -15,3 +15,7 @@ def text_of(response):
     if len(res) == 0:
         return ''
     return "\n".join(t.strip() for t in res)
+
+
+def tool_uses(response):
+    return [block for block in response.get("content", []) if block["type"] == "tool_use"]

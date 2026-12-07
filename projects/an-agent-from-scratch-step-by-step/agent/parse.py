@@ -25,3 +25,8 @@ def wants_tool(response):
     if response.get("stop_reason") == "tool_use":
         return True
     return False
+
+
+def assistant_message(response):
+    res = {'role': 'assistant', 'content': response.get('content',[]) }
+    return res

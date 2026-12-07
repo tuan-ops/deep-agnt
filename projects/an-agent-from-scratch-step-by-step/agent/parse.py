@@ -19,3 +19,9 @@ def text_of(response):
 
 def tool_uses(response):
     return [block for block in response.get("content", []) if block["type"] == "tool_use"]
+
+
+def wants_tool(response):
+    if response.get("stop_reason") == "tool_use":
+        return True
+    return False
